@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation Desi Rizz — NYC Bar Hop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .doc-card { box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04); }
+    .timeline-dot { box-shadow: 0 0 0 4px #EFF6FF; }
+    .pulse-blue { animation: 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+    @keyframes { 0%,100% { box-shadow: 0 0 0 0 rgba(24,119,242,0.4) } 50% { box-shadow: 0 0 0 10px rgba(24,119,242,0) } }
+    .confetti { position: fixed; top: -10px; font-size: 20px; animation: fall 3s linear forwards; z-index: 9999; pointer-events: none; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+  </style>
+</head>
+<body class="bg-[#f0f2f5] text-[#1c1e21] font-sans">
+  <div class="min-h-screen">
+    <!-- Top Bar -->
+    <header class="bg-white/80 backdrop-blur border-b border-gray-200 sticky top-0 z-40">
+      <div class="max-w-[1100px] mx-auto px-4 sm:px-6 h-[56px] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-[#0F241C] flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.477 2 6.69 2 12.5c0 4.53 2.865 8.38 6.839 9.8.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.58 9.58 0 0112 6.84c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.203 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.31.678.921.678 1.856 0 1.34-.012 2.419-.012 2.749 0 .268.18.579.688.481C19.138 20.874 22 17.023 22 12.5 22 6.69 17.523 2 12 2Z" fill="white" opacity="0.9"/></svg>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[13px] font-medium text-gray-700 hidden sm:block">tipsytalk.internal</span>
+            <span class="text-gray-300 hidden sm:block">/</span>
+            <span class="text-[13px] text-gray-500 hidden sm:block">Playbooks</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-[#E7F3FF] text-[#1877F2] text-[11px] font-semibold tracking-wide">PLAYBOOK</span>
+          <span class="px-2.5 py-1 rounded-full bg-green-50 text-green-700 text-[11px] font-semibold tracking-wide hidden sm:inline-flex">APPROVED</span>
+          <button class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1100px] mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <!-- Title -->
+      <div class="mb-8">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 class="text-[28px] sm:text-[38px] font-bold tracking-tight leading-[1.15] text-[#050505]">Operation Desi Rizz — NYC Bar Hop</h1>
+            <p class="mt-3 text-[15px] leading-6 text-[#606770]">POC: <span class="font-medium text-[#1c1e21] hover:underline cursor-pointer">🇮🇳🇺🇸</span> <span class="mx-2 text-gray-300">|</span> Squad: 🇰🇷🇨🇦, 🦃, 🇨🇳</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-9 px-3.5 rounded-lg bg-[#0F241C] text-white text-[13px] font-medium hover:bg-[#166FE5] active:bg-[#145DBF] shadow-sm flex items-center gap-1.5">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92z"/></svg>
+              Share
+            </button>
+            <button class="h-9 px-3 rounded-lg bg-white border border-gray-200 text-[13px] font-medium hover:bg-gray-50">Follow</button>
+          </div>
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[#65676B]">
+          <span>Created Jan 4, 2026</span>
+          <span>•</span>
+          <span>Last updated: <span id="updated">Jan 4, 2026</span></span>
+          <span>•</span>
+          <span>Doc ID: TT-H126</span>
+          <span>•</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span>Active</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left column -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Overview -->
+          <section class="doc-card bg-white rounded-2xl border border-gray-200/70 p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-[11px] font-semibold tracking-widest text-[#1877F2] uppercase">1. Overview</h2>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-medium">P0 OBJECTIVE</span>
+            </div>
+            <p class="text-[15px] leading-[26px] text-[#1c1e21]">Goal is for 🇮🇳🇺🇸 to build social confidence, have fun with friends, and practice approaching new people — with a primary focus on Indian girls (Desi nights, Bollywood crowds) though not exclusively — during a Manhattan bar hop. Success is measured by conversation quality, not drinks consumed.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E7F3FF] text-[#1877F2] text-[12px] font-medium"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Social Skills</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-[12px] font-medium">Manhattan</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-[12px] font-medium">IRL Sprint</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[12px] font-medium">21+ Only</span>
+            </div>
+          </section>
+
+          <!-- Timeline -->
+          <section class="doc-card bg-white rounded-2xl border border-gray-200/70 p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-[11px] font-semibold tracking-widest text-[#1877F2] uppercase">3. Itinerary Timeline</h2>
+              <span class="text-[11px] text-gray-500">Sat • 7:00 PM – 1:30 AM</span>
+            </div>
+            
+            <!-- Desktop Horizontal -->
+            <div class="relative mt-8 hidden md:block">
+              <div class="absolute top-[20px] left-[8%] right-[8%] h-[2px] bg-gradient-to-r from-gray-200 via-[#1877F2]/40 to-gray-200"></div>
+              <div class="grid grid-cols-4 gap-4 relative">
+                <!-- Step 1 -->
+                <div class="group">
+                  <div class="flex justify-center">
+                    <div class="timeline-dot w-10 h-10 rounded-full bg-white border-2 border-[#1877F2] flex items-center justify-center text-[#1877F2] font-semibold text-sm group-hover:scale-105 transition">1</div>
+                  </div>
+                  <div class="mt-4 p-4 rounded-xl bg-[#f7f8fa] border border-gray-200 group-hover:border-[#1877F2]/30 group-hover:shadow-sm transition">
+                    <div class="text-[11px] font-mono text-[#1877F2] font-semibold">19:00–20:30</div>
+                    <div class="mt-1 font-semibold text-[14px]">Desi Galli</div>
+                    <div class="text-[12px] text-gray-500">172 Avenue B</div>
+                    <p class="mt-2 text-[13px] leading-5 text-gray-700">Pregame, chaat + 1 cocktail. Warm-up.</p>
+                    <button onclick="copyAddr(this, '172 Avenue B, New York, NY')" class="mt-2 text-[11px] text-[#1877F2] hover:underline">Copy address</button>
+                  </div>
+                  <div class="mt-3 text-center">
+                    <div class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-gray-50 text-[10px] text-gray-600 border">
+                      <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                      18m walk to next
+                    </div>
+                  </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="group">
+                  <div class="flex justify-center">
+                    <div class="timeline-dot w-10 h-10 rounded-full bg-white border-2 border-[#1877F2] flex items-center justify-center text-[#1877F2] font-semibold text-sm group-hover:scale-105 transition">2</div>
+                  </div>
+                  <div class="mt-4 p-4 rounded-xl bg-[#f7f8fa] border border-gray-200 group-hover:border-[#1877F2]/30 group-hover:shadow-sm transition">
+                    <div class="text-[11px] font-mono text-[#1877F2] font-semibold">20:45–22:15</div>
+                    <div class="mt-1 font-semibold text-[14px]">230 Fifth Rooftop</div>
+                    <div class="text-[12px] text-gray-500">230 5th Ave</div>
+                    <p class="mt-2 text-[13px] leading-5 text-gray-700">Sunset views, Bollywood night crowd. Icebreaker round.</p>
+                    <button onclick="copyAddr(this, '230 5th Ave, New York, NY')" class="mt-2 text-[11px] text-[#1877F2] hover:underline">Copy address</button>
+                  </div>
+                  <div class="mt-3 text-center">
+                    <div class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-gray-50 text-[10px] text-gray-600 border">
+                      🚇 R/W to Prince St • 22m
+                    </div>
+                  </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="group">
+                  <div class="flex justify-center">
+                    <div class="timeline-dot w-10 h-10 rounded-full bg-white border-2 border-[#1877F2] flex items-center justify-center text-[#1877F2] font-semibold text-sm group-hover:scale-105 transition">3</div>
+                  </div>
+                  <div class="mt-4 p-4 rounded-xl bg-[#E7F3FF]/60 border border-[#1877F2]/20 group-hover:shadow-sm transition">
+                    <div class="text-[11px] font-mono text-[#1877F2] font-semibold">22:30–00:00</div>
+                    <div class="mt-1 font-semibold text-[14px]">SOB's</div>
+                    <div class="text-[12px] text-gray-500">204 Varick St</div>
+                    <p class="mt-2 text-[13px] leading-5 text-gray-700">DesiSaturdays dance floor. High-energy approach window.</p>
+                    <button onclick="copyAddr(this, '204 Varick St, New York, NY')" class="mt-2 text-[11px] text-[#1877F2] hover:underline">Copy address</button>
+                  </div>
+                  <div class="mt-3 text-center">
+                    <div class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-gray-50 text-[10px] text-gray-600 border">
+                      🚇 1 to 14th St • 15m
+                    </div>
+                  </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="group">
+                  <div class="flex justify-center">
+                    <div class="timeline-dot w-10 h-10 rounded-full bg-white border-2 border-[#1877F2] flex items-center justify-center text-[#1877F2] font-semibold text-sm group-hover:scale-105 transition">4</div>
+                  </div>
+                  <div class="mt-4 p-4 rounded-xl bg-[#f7f8fa] border border-gray-200 group-hover:border-[#1877F2]/30 group-hover:shadow-sm transition">
+                    <div class="text-[11px] font-mono text-gray-600 font-semibold">00:15–01:30</div>
+                    <div class="mt-1 font-semibold text-[14px]">DOM</div>
+                    <div class="text-[12px] text-gray-500">287 Park Ave S</div>
+                    <p class="mt-2 text-[13px] leading-5 text-gray-700">Late-night cooldown, conversation focus.</p>
+                    <button onclick="copyAddr(this, '287 Park Ave S, New York, NY')" class="mt-2 text-[11px] text-[#1877F2] hover:underline">Copy address</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Vertical -->
+            <div class="md:hidden mt-6 space-y-5 relative">
+              <div class="absolute left-[19px] top-2 bottom-2 w-[2px] bg-gray-200"></div>
+              <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-white border-2 border-[#1877F2] flex items-center justify-center text-[#1877F2] font-semibold text-sm shrink-0 z-10">1</div>
+                <div class="flex-1 pb-2">
+                  <div class="text-[11px] font-mono text-[#1877F2] font-semibold">19:00–20:30 • Desi Galli</div>
+                  <div class="text-[12px] text-gray-500">172 Avenue B — Pregame, warm-up</div>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-white border-2 border-[#1877F2] flex items-center justify-center text-[#1877F2] font-semibold text-sm shrink-0 z-10">2</div>
+                <div class="flex-1 pb-2">
+                  <div class="text-[11px] font-mono text-[#1877F2] font-semibold">20:45–22:15 • 230 Fifth</div>
+                  <div class="text-[12px] text-gray-500">230 5th Ave — Bollywood night, icebreakers</div>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-white border-2 border-[#1877F2] flex items-center justify-center text-[#1877F2] font-semibold text-sm shrink-0 z-10">3</div>
+                <div class="flex-1 pb-2">
+                  <div class="text-[11px] font-mono text-[#1877F2] font-semibold">22:30–00:00 • SOB's</div>
+                  <div class="text-[12px] text-gray-500">204 Varick St — DesiSaturdays, high-energy</div>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-white border-2 border-[#1877F2] flex items-center justify-center text-[#1877F2] font-semibold text-sm shrink-0 z-10">4</div>
+                <div class="flex-1">
+                  <div class="text-[11px] font-mono text-gray-600 font-semibold">00:15–01:30 • DOM</div>
+                  <div class="text-[12px] text-gray-500">287 Park Ave S — Late-night cooldown</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PSC Table -->
+          <section class="doc-card bg-white rounded-2xl border border-gray-200/70 p-6 sm:p-7 overflow-hidden">
+            <h2 class="text-[11px] font-semibold tracking-widest text-[#1877F2] uppercase mb-5">5. PSC-Inspired Performance Expectations</h2>
+            <div class="overflow-x-auto -mx-6 sm:mx-0">
+              <table class="w-full text-[13px] min-w-[640px]">
+                <thead>
+                  <tr class="bg-[#F5F7FA] border-y border-gray-200">
+                    <th class="text-left py-2.5 px-4 font-semibold text-[#1877F2] uppercase tracking-wider text-[11px]">Rating</th>
+                    <th class="text-left py-2.5 px-4 font-semibold text-[#1877F2] uppercase tracking-wider text-[11px]">Definition</th>
+                    <th class="text-left py-2.5 px-4 font-semibold text-[#1877F2] uppercase tracking-wider text-[11px]">Evidence</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  <tr class="hover:bg-gray-50/70">
+                    <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 font-medium text-[12px]">Needs Improvement</span></td>
+                    <td class="py-3 px-4 text-gray-800">Stays with group only, no new approaches</td>
+                    <td class="py-3 px-4 text-gray-500">0 approaches logged</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50/70 bg-gray-50/30">
+                    <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E7F3FF] text-[#1877F2] font-medium text-[12px]">Meets All</span></td>
+                    <td class="py-3 px-4 text-gray-800">Goes up and talks for 2+ minutes, respectful conversation</td>
+                    <td class="py-3 px-4 text-gray-500">≥1 quality convo</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50/70">
+                    <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-green-50 text-green-700 font-medium text-[12px]">Exceeds Expectations</span></td>
+                    <td class="py-3 px-4 text-gray-800">Gets phone number or Instagram with mutual interest</td>
+                    <td class="py-3 px-4 text-gray-500">1+ contact exchanged</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50/70 bg-gray-50/30">
+                    <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 font-medium text-[12px]">Greatly Exceeds</span></td>
+                    <td class="py-3 px-4 text-gray-800">Secures contact AND invites to next venue or future plan same night</td>
+                    <td class="py-3 px-4 text-gray-500">Invite accepted</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50/70">
+                    <td class="py-3 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-gradient-to-r from-[#1877F2] to-[#0A59C9] text-white font-semibold text-[12px] shadow-sm">Redefines</span></td>
+                    <td class="py-3 px-4 text-gray-800">Leads multiple introductions, brings new people into group, creates follow-up GC</td>
+                    <td class="py-3 px-4 text-gray-500">Group expansion + GC created</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-[11px] text-gray-500">Calibrated like PSC: impact > activity. Be respectful, read signals, no pressure.</p>
+          </section>
+
+          <!-- Risks -->
+          <section class="doc-card bg-white rounded-2xl border border-gray-200/70 p-6 sm:p-7">
+            <h2 class="text-[11px] font-semibold tracking-widest text-[#1877F2] uppercase mb-5">6. Risks & Mitigations</h2>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/50">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M12 9v4M12 17h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <div class="font-semibold text-[13px] text-amber-900">Over-drinking</div>
+                </div>
+                <p class="text-[13px] text-amber-900/80 leading-5">→ 1 water per venue, 🦃 owns hydration check</p>
+              </div>
+              <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/50">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  </div>
+                  <div class="font-semibold text-[13px] text-blue-900">Phone battery</div>
+                </div>
+                <p class="text-[13px] text-blue-900/80 leading-5">→ Portable charger assigned to 🇨🇳</p>
+              </div>
+              <div class="p-4 rounded-xl border border-purple-200 bg-purple-50/50">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-7 h-7 rounded-full bg-purple-100 flex items-center justify-center">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                  </div>
+                  <div class="font-semibold text-[13px] text-purple-900">Approach anxiety</div>
+                </div>
+                <p class="text-[13px] text-purple-900/80 leading-5">→ 🇰🇷🇨🇦 does first intro, 🇮🇳🇺🇸 follows</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right column -->
+        <div class="lg:col-span-4 space-y-6">
+          <!-- North Star -->
+          <section class="doc-card bg-white rounded-2xl border border-gray-200/70 p-6 sm:p-7 sticky top-[72px]">
+            <h2 class="text-[11px] font-semibold tracking-widest text-[#1877F2] uppercase mb-4">2. North Star Metric</h2>
+            <div class="rounded-xl bg-gradient-to-b from-[#E7F3FF] to-white border-[#1877F2]/20 p-5 text-center">
+              <p class="text-[13px] text-[#0A59C9] font-medium mb-3">🇮🇳🇺🇸 initiates ≥3 genuine conversations with new people</p>
+              <div class="flex items-baseline justify-center gap-2">
+                <div id="counter" class="text-[56px] font-bold tracking-tight text-[#1877F2] leading-none">0</div>
+                <div class="text-[24px] text-[#1877F2]/30 font-light">/ 3</div>
+              </div>
+              <div class="mt-4 w-full h-2 bg-[#E7F3FF] rounded-full overflow-hidden">
+                <div id="progress" class="h-full bg-[#0F241C] rounded-full transition-all duration-500" style="width:0%"></div>
+              </div>
+              <div class="mt-4 flex gap-2">
+                <button id="incBtn" class="flex-1 h-10 rounded-lg bg-[#0F241C] text-white text-[13px] font-medium hover:bg-[#166FE5] active:scale-[0.98] transition">+1 Conversation</button>
+                <button id="resetBtn" class="h-10 px-3 rounded-lg border border-gray-200 text-[13px] hover:bg-gray-50">Reset</button>
+              </div>
+              <p class="mt-3 text-[11px] text-gray-500">Tap to track live during sprint. Local only.</p>
+            </div>
+          </section>
+
+          <!-- Roles -->
+          <section class="doc-card bg-white rounded-2xl border border-gray-200/70 p-6 sm:p-7">
+            <h2 class="text-[11px] font-semibold tracking-widest text-[#1877F2] uppercase mb-4">4. Roles & Responsibilities</h2>
+            <div class="space-y-3.5">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-[#0F241C] text-white flex items-center justify-center text-[12px] font-semibold shrink-0">NG</div>
+                <div>
+                  <div class="text-[14px] font-medium text-[#1c1e21]">🇮🇳🇺🇸 <span class="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-[#E7F3FF] text-[#1877F2] font-medium">DRI</span></div>
+                  <div class="text-[13px] text-gray-600">Primary approaches, owns North Star</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-green-600 text-white flex items-center justify-center text-[12px] font-semibold shrink-0">JK</div>
+                <div>
+                  <div class="text-[14px] font-medium">🇰🇷🇨🇦</div>
+                  <div class="text-[13px] text-gray-600">Wingman, intro facilitator</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-amber-500 text-white flex items-center justify-center text-[12px] font-semibold shrink-0">MC</div>
+                <div>
+                  <div class="text-[14px] font-medium">🦃</div>
+                  <div class="text-[13px] text-gray-600">Closer, energy, exit coordination</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-purple-600 text-white flex items-center justify-center text-[12px] font-semibold shrink-0">JZ</div>
+                <div>
+                  <div class="text-[14px] font-medium">🇨🇳</div>
+                  <div class="text-[13px] text-gray-600">Logistics, hydration, photos</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Success -->
+          <section class="doc-card bg-white rounded-2xl border border-gray-200/70 p-6 sm:p-7">
+            <h2 class="text-[11px] font-semibold tracking-widest text-[#1877F2] uppercase mb-4">7. Success Criteria & Retro</h2>
+            <ul class="space-y-2.5 text-[13px] text-gray-700">
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Post-mortem brunch next day, 11am</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Document learnings: what worked, what didn't</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Share photos / contacts in squad thread</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>No PSC impact — just fun and growth</span>
+              </li>
+            </ul>
+            <div class="mt-4 p-3 rounded-lg bg-[#f7f8fa] border border-gray-200">
+              <div class="text-[11px] font-medium text-gray-600 mb-1">Retro Template</div>
+              <div class="text-[12px] text-gray-700 font-mono">Start / Stop / Continue</div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-12 mb-6 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 text-[12px] text-gray-600 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0F241C]"></span>
+           — v1.0 | Drink responsibly, be respectful, 21+ only
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Updated date
+    document.getElementById('updated').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+    // North Star counter
+    const counterEl = document.getElementById('counter');
+    const incBtn = document.getElementById('incBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const progressEl = document.getElementById('progress');
+    let count = 0;
+    try { count = parseInt(localStorage.getItem('tipsy-count') || '0'); } catch(e) {}
+    
+    function updateCounter() {
+      counterEl.textContent = count;
+      const pct = Math.min(100, (count / 3) * 100);
+      progressEl.style.width = pct + '%';
+      if (count >= 3) {
+        incBtn.classList.remove('bg-[#0F241C]', 'hover:bg-[#166FE5]');
+        incBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        incBtn.innerHTML = 'Target Hit 🎉';
+      } else {
+        incBtn.classList.add('bg-[#0F241C]', 'hover:bg-[#166FE5]');
+        incBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+        incBtn.innerHTML = '+1 Conversation';
+      }
+    }
+    updateCounter();
+
+    incBtn?.addEventListener('click', () => {
+      count++;
+      try { localStorage.setItem('tipsy-count', count); } catch(e) {}
+      updateCounter();
+      if (count === 3) celebrate();
+      // haptic
+      if (navigator.vibrate) navigator.vibrate(10);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      count = 0;
+      try { localStorage.removeItem('tipsy-count'); } catch(e) {}
+      updateCounter();
+    });
+
+    function celebrate() {
+      const emojis = ['🎉','✨','🥂','💬','🔥','👏'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDelay = Math.random() * 0.5 + 's';
+        el.style.fontSize = (16 + Math.random() * 16) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+    }
+
+    // Copy address
+    window.copyAddr = function(btn, text) {
+      if (!navigator.clipboard) {
+        btn.textContent = 'Copied';
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('text-green-600');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('text-green-600');
+        }, 1500);
+      }).catch(() => {});
+    };
+  </script>
+</body>
+</html>
